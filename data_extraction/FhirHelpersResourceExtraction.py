@@ -128,12 +128,13 @@ def observations(patient, code_set, source, smart):
                 resource = observation.get("resource", {})
                 codings = resource.get("code", {}).get("coding", [])
                 for coding in codings:
-                    if system_name == coding['system'] and coding['code'] in code_set:
+                    if system_name == coding.get("system") and coding.get("code") in code_set:
                         if file is None:
                             file = open(whole_path, "w")
                         json.dump(observation, file, separators=(",", ":"))
                         file.write("\n")
                         count += 1
+                        break
     finally:
         if file is not None:
             file.close()
@@ -377,8 +378,8 @@ def observation_frequencies_and_distributions(code_file):
                         resource = observation.get("resource", {})
                         codings = resource.get("code", {}).get("coding", [])
 
-                        matched_codes = {c['code'] for c in codings if
-                                         c.get('system') == LOINC_SYSTEM_NAME and c['code'] in code_set}
+                        matched_codes = {c.get('code') for c in codings if
+                                         c.get('system') == LOINC_SYSTEM_NAME and c.get('code') in code_set}
                         if not matched_codes:
                             continue
                         value_quantity = resource.get("valueQuantity")
@@ -431,7 +432,7 @@ def conditions_frequencies(code_file):
                                 continue
 
                             for coding in codings:
-                                if ICD_SYSTEM_NAME == coding['system'] and coding['code'] in code_list:
+                                if ICD_SYSTEM_NAME == coding.get('system') and coding.get('code') in code_list:
                                     conditions_counts[year][coding['code']] += 1
         # Gather metadata
         gather_metadata("conditions_counts", dict(sorted(conditions_counts.items())))
