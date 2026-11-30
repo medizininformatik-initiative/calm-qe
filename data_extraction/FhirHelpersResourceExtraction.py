@@ -126,7 +126,7 @@ def observations(patient, code_set, source, smart):
                 resource = observation.get("resource", {})
                 codings = resource.get("code", {}).get("coding", [])
                 for coding in codings:
-                    if system_name == coding['system'] and coding['code'] in code_set:
+                    if system_name == coding.get("system") and coding.get("code") in code_set:
                         if file is None:
                             file = open(whole_path, "w")
                         json.dump(observation, file, separators=(",", ":"))
