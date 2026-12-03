@@ -243,7 +243,7 @@ else:
     logging.warning("No observation data found; skipping observation graphs.")
 
 # Observation values histograms
-if not meta_data['observations_value_histograms'].values():
+if not meta_data.get('observations_value_histograms'):
         logging.warning("No observation histogram data found; skipping histogram graphs")
 else:
     plot_observation_values_histograms(meta_data['observations_value_histograms'])
